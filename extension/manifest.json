@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Phụ Đề Trước",
+  "description": "Nhận dạng và dịch phụ đề cho cả video trước, xem sau. Dùng API của bạn.",
+  "version": "1.2.0",
+  "icons": { "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_title": "Phụ Đề Trước", "default_icon": "icons/48.png" },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsYCzykWTsZ0B4sWJ34rpETIfmc97YcA6b9BVl2rmLnPTVluEKwhaJpxCpXWuhMbiM+F0OLcn+PCAcla/tWWq+U3uOf3KLUIq4moiIvE/VJOLHiBKnKbwEg7/kDMoqD/kVqo3YeMAZcZNle8WRYb9O/0AgvUOUO4SBSf6+rmW5vwJArvG1ZZik+TEaNuoTIflMmVe+rpdLZA6CFDDVDZNG4F6PkL+06VFQYb5ixfxUCKXJcUoj9O/nPVHuPqGt5Rl+ejUbz6/IISh2X3w+sQfH/UYnhpMoquVIQypRKaoV8xs2qGNLsKxjDyb8QwcJSZ/1kMmvETaCorH++jD2KuunQIDAQAB",
+  "update_url": "https://raw.githubusercontent.com/tuanduongpc-ui/phu-de-truoc/main/updates.xml",
+  "permissions": ["storage", "unlimitedStorage", "tabs", "scripting", "webRequest", "declarativeNetRequestWithHostAccess"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js", "scripts": ["background.js"] },
+  "content_scripts": [
+    { "matches": ["http://*/*", "https://*/*"], "js": ["cues.js", "content.js"], "all_frames": true, "run_at": "document_idle" }
+  ],
+  "minimum_chrome_version": "121",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "phu-de-truoc@tuanduongpc.com",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["websiteContent"] }
+    },
+    "gecko_android": { "strict_min_version": "142.0" }
+  }
+}

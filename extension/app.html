@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phụ Đề Trước</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header><h1>Phụ Đề Trước</h1>
+<nav><button data-tab="lib" class="on">Thư viện</button><button data-tab="set">Cài đặt</button></nav></header>
+<section id="update" class="warn" hidden><p id="upText"></p><div class="acts"><a class="btn" id="getCrx">Tải bản .crx</a><a class="btn" id="getZip">Tải bản .zip</a></div><p class="hint">Cài đè lên bản cũ, không gỡ bản cũ, để giữ key và phụ đề.</p></section>
+<main id="lib">
+  <p id="nokey" class="warn" hidden>Cần nhập API key trước khi tạo phụ đề. <button data-tab="set">Mở Cài đặt</button></p>
+  <p id="keep" class="tip" hidden>Giữ trang này mở và sáng màn hình đến khi xong. Khi chuyển sang ứng dụng khác, Android có thể tạm dừng việc.</p>
+  <div id="jobs"></div>
+  <p id="empty">Chưa có video nào. Mở trang có video, bấm phát vài giây, rồi bấm nút CC ở góc phải và chọn “Tạo phụ đề trước”.</p>
+  <label class="file">Tạo phụ đề cho file trong máy<input id="file" type="file" accept="video/*,audio/*"></label>
+</main>
+<main id="set" hidden>
+<form id="form">
+  <label>Dịch sang<select name="target"></select></label>
+  <label>Tiếng trong video<select name="source"></select></label>
+  <label class="check"><input type="checkbox" name="bilingual"> Hiện cả câu gốc bên dưới</label>
+  <h2>API key của các hãng</h2>
+  <p class="hint">Nhập một hay nhiều hãng. Tiện ích dùng từ trên xuống, hãng nào hết lượt thì tự chuyển sang hãng kế tiếp. Key chỉ lưu trong trình duyệt này. Tiếng của video và lời thoại được gửi tới hãng đang dùng.</p>
+  <div id="provs"></div>
+  <div class="acts"><button type="submit" class="main">Lưu</button></div>
+  <p id="msg" role="status"></p>
+</form>
+<p class="hint">Phiên bản <span id="ver"></span>. <button type="button" id="look">Kiểm tra bản mới</button> <span id="looked" role="status"></span></p>
+</main>
+<script src="cues.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
